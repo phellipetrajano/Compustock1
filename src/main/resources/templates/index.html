@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompuStock | Inovação em Gestão</title>
+    <style>
+        :root {
+            --bg-body: #0f121a; /* Um pouco mais escuro para destaque */
+            --bg-card: rgba(37, 43, 56, 0.7);
+            --primary: #61dafb;
+            --text-main: #f4f4f4;
+            --accent: #2d8ab7;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: rgba(15, 18, 26, 0.95);
+            border-bottom: 1px solid rgba(97, 218, 251, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: var(--primary);
+            padding: 8px 25px;
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.4s;
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary);
+            color: #1b1f2a;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        main {
+            text-align: center;
+            padding: 80px 10%;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px); /* Efeito de vidro */
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 900px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        main h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        main p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+        }
+
+        .social-icons {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .social-icons a {
+            width: 35px;
+            height: 35px;
+            transition: 0.3s;
+            filter: grayscale(1) invert(1); /* Deixa os ícones brancos/limpos */
+            opacity: 0.7;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            filter: grayscale(0) invert(0);
+            opacity: 1;
+        }
+
+        .social-icons img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Destaque para palavras importantes */
+        strong {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>COMPUSTOCK</h1>
+        <a href="/login" class="btn-login">LOGIN</a>
+    </header>
+
+    <main>
+        <div class="hero-section">
+            <h2>Bem-vindo ao Futuro da Gestão</h2>
+            <p>
+                A <strong>CompuStock</strong> redefine o gerenciamento de estoque para produtos tecnológicos. 
+                Nossa plataforma integra eficiência e inovação, permitindo que você organize sua empresa com a precisão que o setor de tecnologia exige.
+            </p>
+            <p>
+                Simplifique o dia a dia, otimize recursos e tenha controle total sobre cada item em tempo real.
+            </p>
+            
+            <div class="social-icons">
+                <a href="https://www.instagram.com" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram"></a>
+                <a href="https://www.facebook.com" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook"></a>
+                <a href="https://twitter.com" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/X_icon_2.svg" alt="Twitter"></a>
+                <a href="https://wa.me/seu-numero" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

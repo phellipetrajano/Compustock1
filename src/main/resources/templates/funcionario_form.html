@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${#strings.isEmpty(funcionario.id) ? 'Cadastrar Funcionário' : 'Editar Funcionário'}"></title>
+    <style>
+        :root {
+            --bg-body: #1b1f2a;
+            --bg-card: #ffffff;
+            --text-main: #333;
+            --primary: #00ff40;
+            --secondary: #2d8ab7;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif; margin: 0; min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background-color: var(--bg-body);
+        }
+
+        h2 { color: #61dafb; margin-bottom: 20px; text-align: center; }
+
+        .card-form {
+            background: var(--bg-card); padding: 30px; border-radius: 12px;
+            width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        label { display: block; margin: 10px 0 5px; font-weight: bold; color: #555; }
+        input {
+            width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd;
+            border-radius: 6px; box-sizing: border-box;
+        }
+
+        .btn-save {
+            width: 100%; padding: 12px; background-color: var(--primary);
+            border: none; border-radius: 6px; font-weight: bold; cursor: pointer;
+            font-size: 16px; transition: 0.3s;
+        }
+
+        .btn-save:hover { background-color: #00cc33; transform: translateY(-2px); }
+
+        .btn-back {
+            display: block; text-align: center; margin-top: 15px; color: var(--secondary);
+            text-decoration: none; font-size: 14px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2 th:text="${#strings.isEmpty(funcionario.id) ? '👤 Cadastrar Funcionário' : '📝 Editar Funcionário'}"></h2>
+    
+    <div class="card-form">
+        <form th:action="@{${#strings.isEmpty(funcionario.id)} ? '/funcionarios/novo' : '/funcionarios/editar/' + ${funcionario.id}}" method="post">
+            <input type="hidden" id="id" name="id" th:value="${funcionario.id}" />
+
+            <label for="nome">Nome Completo</label>
+            <input type="text" id="nome" name="nome" th:value="${funcionario.nome}" required />
+
+            <label for="email">E-mail Corporativo</label>
+            <input type="email" id="email" name="email" th:value="${funcionario.email}" required />
+
+            <label for="telefone">Telefone/Ramal</label>
+            <input type="text" id="telefone" name="telefone" th:value="${funcionario.telefone}" placeholder="(00) 00000-0000" />
+
+            <label for="senha">Senha de Acesso</label>
+            <input type="password" id="senha" name="senha" th:value="${funcionario.senha}" required />
+
+            <button type="submit" class="btn-save">CONFIRMAR</button>
+            <a href="/funcionarios" class="btn-back">Voltar para a listagem</a>
+        </form>
+    </div>
+</body>
+</html>

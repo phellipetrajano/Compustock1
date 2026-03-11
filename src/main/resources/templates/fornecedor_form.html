@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${fornecedor.id != null} ? 'Editar Fornecedor' : 'Novo Fornecedor'"></title>
+    <style>
+        :root {
+            --bg-body: #1b1f2a;
+            --bg-card: #ffffff; /* Branco para o form destacar no modo escuro */
+            --text-main: #333;
+            --primary: #00ff40; /* Verde de confirmação */
+            --secondary: #2d8ab7;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif; margin: 0; height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background-color: var(--bg-body);
+        }
+
+        h2 { color: #61dafb; margin-bottom: 20px; }
+
+        .card-form {
+            background: var(--bg-card); padding: 30px; border-radius: 12px;
+            width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        label { display: block; margin: 10px 0 5px; font-weight: bold; color: #555; }
+        input {
+            width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd;
+            border-radius: 6px; box-sizing: border-box;
+        }
+
+        .btn-save {
+            width: 100%; padding: 12px; background-color: var(--primary);
+            border: none; border-radius: 6px; font-weight: bold; cursor: pointer;
+        }
+
+        .btn-back {
+            display: block; text-align: center; margin-top: 15px; color: var(--secondary);
+            text-decoration: none; font-size: 14px;
+        }
+    </style>
+    <script>
+        // Mantive suas funções de formatação CNPJ e Telefone aqui
+        function formatCNPJ(v){ v=v.replace(/\D/g,""); v=v.replace(/^(\d{2})(\d)/,"$1.$2"); v=v.replace(/^(\d{2})\.(\d{3})(\d)/,"$1.$2.$3"); v=v.replace(/\.(\d{3})(\d)/,".$1/$2"); v=v.replace(/(\d{4})(\d)/,"$1-$2"); return v; }
+        function formatTelefone(v){ v=v.replace(/\D/g,""); v=v.replace(/^(\d{2})(\d)/,"($1) $2"); v=v.replace(/(\d{5})(\d)/,"$1-$2"); return v; }
+        function aplicarCNPJ(){ const i = document.getElementById('cnpj'); i.value = formatCNPJ(i.value); }
+        function aplicarTel(){ const i = document.getElementById('telefone'); i.value = formatTelefone(i.value); }
+    </script>
+</head>
+<body>
+    <h2 th:text="${fornecedor.id != null} ? '📝 Editar Fornecedor' : '➕ Novo Fornecedor'"></h2>
+    <div class="card-form">
+        <form th:action="@{${fornecedor.id != null} ? '/fornecedores/editar/' + ${fornecedor.id} : '/fornecedores/novo'}" method="post">
+            <input type="hidden" name="id" th:value="${fornecedor.id}" />
+            
+            <label>Nome da Empresa</label>
+            <input type="text" name="nome" th:value="${fornecedor.nome}" required />
+
+            <label>CNPJ</label>
+            <input type="text" id="cnpj" name="cnpj" th:value="${fornecedor.cnpj}" oninput="aplicarCNPJ()" maxlength="18" required />
+
+            <label>E-mail</label>
+            <input type="email" name="email" th:value="${fornecedor.email}" required />
+
+            <label>Telefone</label>
+            <input type="text" id="telefone" name="telefone" th:value="${fornecedor.telefone}" oninput="aplicarTel()" maxlength="15" />
+
+            <button type="submit" class="btn-save">CONFIRMAR</button>
+            <a href="/fornecedores" class="btn-back">Voltar para a lista</a>
+        </form>
+    </div>
+</body>
+</html>

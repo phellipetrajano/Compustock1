@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompuStock | Produtos</title>
+    <style>
+        :root {
+            --bg-body: #1b1f2a;
+            --bg-card: #252b38;
+            --text-main: #f4f4f4;
+            --primary: #61dafb;
+            --secondary: #2d8ab7;
+            --danger: #ff4d4d;
+            --border: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0; background-color: var(--bg-body); color: var(--text-main);
+        }
+
+        header {
+            text-align: center; padding: 20px; background-color: var(--bg-card);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .container { width: 90%; margin: 20px auto; }
+
+        .btn-group { text-align: center; margin-bottom: 20px; }
+
+        .btn {
+            padding: 10px 20px; border-radius: 6px; text-decoration: none;
+            font-weight: bold; transition: 0.3s; display: inline-block; margin: 5px;
+        }
+
+        .btn-primary { background-color: var(--primary); color: #1b1f2a; }
+        .btn-secondary { background-color: var(--secondary); color: white; }
+
+        table {
+            width: 100%; border-collapse: collapse; background-color: var(--bg-card);
+            border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        th { background-color: #333; color: var(--primary); padding: 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid var(--border); }
+        tr:hover { background-color: rgba(97, 218, 251, 0.05); }
+
+        .actions a { text-decoration: none; margin-right: 15px; font-weight: bold; }
+        .edit-link { color: var(--primary); }
+        .delete-link { color: var(--danger); }
+    </style>
+</head>
+<body>
+    <header><h1>📦 Controle de Estoque</h1></header>
+    <div class="container">
+        <div class="btn-group">
+            <a href="/produtos/novo" class="btn btn-primary">+ Adicionar Produto</a>
+            <a href="/dashboard" class="btn btn-secondary">Voltar ao Painel</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Marca</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="produto : ${produtos}">
+                    <td th:text="${produto.id}"></td>
+                    <td th:text="${produto.nome}"></td>
+                    <td th:text="${produto.marca}"></td>
+                    <td th:text="'R$ ' + ${produto.preco}"></td>
+                    <td th:text="${produto.estoque}"></td>
+                    <td class="actions">
+                        <a th:href="@{/produtos/editar/{id}(id=${produto.id})}" class="edit-link">Editar</a>
+                        <a th:href="@{/produtos/deletar/{id}(id=${produto.id})}" class="delete-link" 
+                           onclick="return confirm('Excluir este produto?')">Excluir</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
